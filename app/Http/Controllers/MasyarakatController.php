@@ -14,6 +14,12 @@ class MasyarakatController extends Controller
         return view('masyarakat.index', compact('masyarakats'));
     }
 
+    public function show(Masyarakat $masyarakat): Masyarakat
+    {
+        $masyarakat = Masyarakat::with('keluhans')->where('id',$masyarakat->id)->first();
+        return $masyarakat;
+    }
+
     public function create()
     {
         return view('masyarakat.create');
